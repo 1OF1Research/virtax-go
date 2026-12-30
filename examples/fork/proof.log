@@ -1,0 +1,53 @@
+   connected to 192.168.1.157:7400
+
+== Cluster version
+   build c4473dc9b62ba4b2, rules 15
+
+== Network go-fork-net
+   network net_35b646a8d084f84a5fb5
+
+== Disk from image docker.io/library/busybox:1.37
+   disk dsk_64b41166b82f18a40e3d ready, 10737418240 bytes
+
+== Machine go-fork-web-1 from the disk, running httpd
+   machine mch_1db9e3dc766b0d08d78d running on worker-0, eth0 10.64.0.3
+
+== Write the page into web-1
+   wrote /index.html: "hello from web-1"
+
+== web-1 answers
+   $ hostname
+   go-fork-web-1
+   $ wget -qO- http://127.0.0.1:8080/
+   hello from web-1
+
+== Public port for web-1
+   public port prt_fe601db751d3f4127093 -> web-1:8080 at 192.168.1.157:31621
+
+== Capture a point of web-1
+   point pnt_fd2485115a22c35e22ea of mch_1db9e3dc766b0d08d78d ready
+
+== Copy the point's boot disk
+   copy dsk_5a1ab543fb0ffb59b73b of disk dsk_d4e425cf686576c2f0aa ready
+
+== Fork: machine go-fork-web-2 from the point
+   machine mch_c949ce52728aca9c9257 running on worker-0, eth0 10.64.0.4
+
+== The fork answers — its own name, the original's page
+   $ hostname
+   go-fork-web-2
+   $ wget -qO- http://127.0.0.1:8080/
+   hello from web-1
+
+== Public port for the fork
+   public port prt_a55fb4d5bc7cf08fd3c9 -> web-2:8080 at 192.168.1.157:32721
+
+== Fork proven
+   web-1  mch_1db9e3dc766b0d08d78d  192.168.1.157:31621
+   web-2  mch_c949ce52728aca9c9257  192.168.1.157:32721  (a fork of web-1 from point pnt_fd2485115a22c35e22ea)
+   both machines run at once; the fork serves the page the original served when the point was taken
+   left in place (-keep): network net_35b646a8d084f84a5fb5, disks [dsk_64b41166b82f18a40e3d dsk_5a1ab543fb0ffb59b73b], point pnt_fd2485115a22c35e22ea
+
+== Public ports checked from a LAN peer (mx, 192.168.1.151) ==
+port 31621: hello from web-1
+port 32721: hello from web-1
